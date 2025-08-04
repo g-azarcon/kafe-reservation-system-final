@@ -1,0 +1,63 @@
+<div class="reservation-find-table">
+    <div *ngIf="showError" class="reservation-find-table__alert reservation-find-table__alert--danger">
+        <span>{{ reservationFindLabels.errorCompleteDetails }}</span>
+    </div>
+    <div *ngIf="(partySize ?? 0) === 0 && (childrenCount ?? 0) > 0" class="reservation-find-table__alert reservation-find-table__alert--danger">
+        <span>{{ reservationFindLabels.errorChildrenMustHaveAdult }}</span>
+    </div>
+    <div class="reservation-find-table__inputs-row">
+        <div class="reservation-find-table__input-group">
+            <p class="reservation-find-table__label">{{ reservationFindLabels.adults }}</p>
+            <div class="reservation-find-table__stepper">
+                <button type="button" class="reservation-find-table__stepper-btn reservation-find-table__stepper-btn--minus" 
+                    (click)="decrementAdults()" [disabled]="(partySize ?? 0) <= 1">-</button>
+                <input type="number" class="reservation-find-table__stepper-input" [value]="partySize ?? 0" readonly>
+                <button type="button" class="reservation-find-table__stepper-btn reservation-find-table__stepper-btn--plus" 
+                    (click)="incrementAdults()" [disabled]="(partySize ?? 0) + (childrenCount ?? 0) >= 12">+</button>
+            </div>
+        </div>
+        <div class="reservation-find-table__input-group">
+            <p class="reservation-find-table__label">{{ reservationFindLabels.children }}</p>
+            <div class="reservation-find-table__stepper">
+                <button type="button" class="reservation-find-table__stepper-btn reservation-find-table__stepper-btn--minus" 
+                    (click)="decrementChildren()" [disabled]="(childrenCount ?? 0) <= 0">-</button>
+                <input type="number" class="reservation-find-table__stepper-input" [value]="childrenCount ?? 0" readonly>
+                <button type="button" class="reservation-find-table__stepper-btn reservation-find-table__stepper-btn--plus" 
+                    (click)="incrementChildren()" [disabled]="(partySize ?? 0) + (childrenCount ?? 0) >= 12">+</button>
+            </div>
+        </div>
+        <div class="reservation-find-table__input-group">
+            <p class="reservation-find-table__label">{{ reservationFindLabels.selectDate }}</p>
+            <datepicker
+                [selectedDate]="selectedDate"
+                (dateChange)="selectedDateChange.emit($event)">
+            </datepicker>
+        </div>
+    </div> 
+    <p class="reservation-find-table__label">{{ reservationFindLabels.time }}</p>
+    <div class="reservation-find-table__timeslots">
+        <button
+            *ngFor="let slot of timeSlots"
+            type="button"
+            class="reservation-find-table__timeslot"
+            [class.reservation-find-table__timeslot--selected]="selectedTime === slot"
+            [attr.aria-pressed]="selectedTime === slot"
+            (click)="selectedTimeChange.emit(slot)"
+        > {{ slot }}
+        </button>
+    </div>
+    <div class="reservation-find-table__row">
+        <p class="reservation-find-table__label">{{ reservationFindLabels.smokingArea }}</p>
+        <label class="reservation-find-table__radio-label">
+            <input type="radio" name="smokingArea" [(ngModel)]="isSmokingArea" [value]="true" (ngModelChange)="isSmokingAreaChange.emit($event)"/>
+            {{ reservationFindLabels.yes }}
+        </label>
+        <label class="reservation-find-table__radio-label">
+            <input type="radio" name="smokingArea" [(ngModel)]="isSmokingArea" [value]="false" (ngModelChange)="isSmokingAreaChange.emit($event)"/>
+            {{ reservationFindLabels.no }}
+        </label>
+    </div>
+    <button class="reservation-find-table__check-btn" (click)="checkAvailabilityHandler()">
+        {{ reservationFindLabels.checkAvailability }}
+    </button>
+</div>

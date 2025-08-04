@@ -1,0 +1,40 @@
+<div class="reservation-summary-modal-backdrop" *ngIf="isOpen"></div>  
+  <div class="reservation-summary-modal" *ngIf="isOpen">
+  <button class="reservation-summary-modal__close" (click)="closeModal()"></button>
+  <div class="reservation-summary-modal__content">
+    <div class="reservation-summary-modal__details-summary">
+      <h3 class="reservation-summary-modal__title">{{ reservationSummaryLabels.restaurantName }}</h3>
+      <div *ngIf="reservationSummaryLabels.alertMessage" class="reservation-summary-modal__alert alert alert--success">
+        <span>{{ reservationSummaryLabels.alertMessage }}</span>
+      </div>
+      <p class="reservation-summary-modal__row">
+        <span class="reservation-summary-modal__icon calendar"></span>
+        {{ selectedDate | date:'fullDate' }}
+      </p>
+      <p class="reservation-summary-modal__row">
+        <span class="reservation-summary-modal__icon clock"></span>
+        {{ selectedTime }}
+      </p>
+      <p class="reservation-summary-modal__row">
+        <span class="reservation-summary-modal__icon party"></span>
+        {{ adultCount }} Adult{{ adultCount === 1 ? '' : 's' }}, 
+        {{ childrenCount ?? 0 }} Child{{ (childrenCount ?? 0) === 1 ? '' : 'ren' }}
+        ({{ selectedSeatingType || reservationSummaryLabels.noSeatingSelected }})
+      </p>
+      <p class="reservation-summary-modal__row">
+        <span class="reservation-summary-modal__icon pin"></span>
+        {{ reservationSummaryLabels.location }}
+      </p>
+      <hr />
+      <h4 class="reservation-summary-modal__subtitle">{{ reservationSummaryLabels.whatToKnowTitle }}</h4>
+      <p>
+        <span class="reservation-summary-modal__section-title">{{ reservationSummaryLabels.diningInfoTitle }}</span>
+        {{ reservationSummaryLabels.diningInfo }}
+      </p>
+      <p>
+        <span class="reservation-summary-modal__section-title">{{ reservationSummaryLabels.noteTitle }}</span>
+        {{ reservationSummaryLabels.note }}
+      </p>
+    </div>
+  </div>
+</div>

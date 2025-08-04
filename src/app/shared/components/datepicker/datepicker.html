@@ -1,0 +1,16 @@
+<mat-form-field appearance="fill">
+  <input
+    matInput
+    [matDatepicker]="picker"
+    [value]="selectedDate"
+    (dateChange)="onDateChange($event)"
+    [min]="minDate"
+    [max]="maxDate"
+    [matDatepickerFilter]="dateFilter"
+  >
+  <mat-datepicker #picker startView="month" [startAt]="selectedDate"></mat-datepicker>
+  <mat-icon matSuffix class="datepicker__calendar-icon" (click)="picker.open()"
+    tabindex="0" role="button" aria-label="Open calendar">
+    calendar_today
+  </mat-icon>
+</mat-form-field>

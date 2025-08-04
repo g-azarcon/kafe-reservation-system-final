@@ -1,0 +1,28 @@
+<div class="reservation__details-form">
+    <form [formGroup]="reservationForm" (ngSubmit)="onCheckout()">
+        <div *ngIf="reservationForm.invalid && reservationForm.touched" class="alert">
+            {{ reservationDetailsLabels.alertMessage }}
+        </div>
+        <input class="reservation__details-form__input"
+            type="text" placeholder="First name"
+            formControlName="firstName"
+            [ngClass]="{'input-error': reservationForm.get('firstName')?.invalid && reservationForm.get('firstName')?.touched}"
+        />
+        <input class="reservation__details-form__input"
+            type="text" placeholder="Last name"
+            formControlName="lastName"
+            [ngClass]="{'input-error': reservationForm.get('lastName')?.invalid && reservationForm.get('lastName')?.touched}"
+        />
+        <input class="reservation__details-form__input"
+            type="tel" placeholder="Phone number"
+            formControlName="phoneNumber"
+            [ngClass]="{'input-error': reservationForm.get('phoneNumber')?.invalid && reservationForm.get('phoneNumber')?.touched}"
+        />
+        <input class="reservation__details-form__input"
+            type="email" placeholder="Email"
+            formControlName="email"
+            [ngClass]="{'input-error': reservationForm.get('email')?.invalid && reservationForm.get('email')?.touched}"
+        />
+        <button type="submit" [disabled]="!reservationForm.valid">{{ reservationDetailsLabels.checkout }}</button>
+    </form>
+</div>

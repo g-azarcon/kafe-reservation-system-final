@@ -1,0 +1,161 @@
+.reservation {
+  &__modal {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffffff;
+    padding: 2rem 3rem;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    z-index: 900;
+    max-width: 500px;
+    width: 90%;
+    color: #005B28;
+    text-align: left;
+    max-height: calc(70vh - 4rem);
+    margin-block: 2rem;
+    overflow-y: auto;
+    opacity: 0;
+    animation: fadeInModal 0.3s ease forwards;
+
+    &--fade-out {
+      animation: fadeOutModal 0.3s ease forwards;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+    }
+
+    .reservation__modal--close-button {
+      width: 32px;
+      height: 32px;
+      background: url('/assets/icons/close.svg') center center no-repeat;
+      background-size: 24px 24px;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 0;
+      outline: none;
+    }
+
+    @media (max-width: 600px) {
+      left: 0;
+      top: 0;
+      width: 100vw;
+      max-width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      transform: none !important;
+      border-radius: 0;
+      padding: 1rem;
+      margin-block: 0;
+      box-shadow: none;
+      z-index: 2000;
+      opacity: 1 !important;
+      animation: none !important;
+
+      .reservation__modal--close-button {
+        top: 16px;
+        right: 16px;
+        position: absolute;
+        z-index: 2100;
+      }
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #e0e0e0;
+  }
+
+  &__tab {
+    flex: 1;
+    padding: 1rem 0.5rem;
+    background: #f0f0ed;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-weight: bold;
+    color: #333;
+    text-align: left;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background: #e0e0dc;
+    }
+
+    &--active {
+      background: #fff;
+      border-bottom-color: #005B28;
+      color: #005B28;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #005B28;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  &__tab-content {
+    h2 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__seating-type-info {
+    margin-left: 0.5rem;
+    background: #eee;
+    border: none;
+    color: #005B28;
+    cursor: pointer;
+    border-radius: 3px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.9rem;
+  }
+}
+
+@keyframes fadeInModal {
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes fadeOutModal {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+}
+
+@keyframes fadeInBackdrop {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOutBackdrop {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,76 @@
+<div class="reservation__modal" [ngClass]="{ 'reservation__modal--fade-out': isClosing }">
+    <button class="reservation__modal--close-button" (click)="closeModal()"></button>
+    <h2>{{ reservationLabels.title }}</h2>
+    <p>{{ reservationLabels.description }}</p>
+
+    <div class="reservation__tabs">
+        <button class="reservation__tab" type="button"
+            [class.reservation__tab--active]="activeTab === reservationTabs.FindTable"
+            (click)="setActiveTab(reservationTabs.FindTable)">
+            {{ reservationLabels.findTable }}
+        </button>
+        <button class="reservation__tab" type="button"
+            [class.reservation__tab--active]="activeTab === reservationTabs.SeatingType"
+            (click)="setActiveTab(reservationTabs.SeatingType)"
+            [disabled]="!isFindTableComplete()">
+            {{ reservationLabels.selectSeatingType }}
+        </button>
+        <button class="reservation__tab" type="button"
+            [class.reservation__tab--active]="activeTab === reservationTabs.Details"
+            (click)="setActiveTab(reservationTabs.Details)"
+            [disabled]="!isFindTableComplete() || !selectedSeatingType">
+            {{ reservationLabels.yourDetails }}
+        </button>
+    </div>
+
+    <div class="reservation__tab-content">
+        <!-- Find A Table -->
+        <ng-container *ngIf="activeTab === reservationTabs.FindTable">
+            <reservation-find-table
+                *ngIf="activeTab === reservationTabs.FindTable"
+                [adultSizes]="adultSizes"
+                [childrenSizes]="childrenSizes"
+                [partySize]="partySize"
+                (partySizeChange)="partySize = $event"
+                [childrenCount]="childrenCount"
+                (childrenCountChange)="childrenCount = $event"
+                [selectedDate]="selectedDate"
+                (selectedDateChange)="selectedDate = $event"
+                [timeSlots]="timeSlots"
+                [selectedTime]="selectedTime"
+                (selectedTimeChange)="selectedTime = $event"
+                [isSmokingArea]="isSmokingArea"
+                (isSmokingAreaChange)="isSmokingArea = $event"
+                (checkAvailability)="goToSeatingTypeTab()"
+            ></reservation-find-table>
+        </ng-container>
+        <!-- Seating Type -->
+        <ng-container *ngIf="activeTab === reservationTabs.SeatingType">
+            <reservation-seating-type
+                [partySize]="totalPartySize"
+                [selectedDate]="selectedDate"
+                [selectedTime]="selectedTime"
+                [showSeatingInfo]="showSeatingInfo"
+                [selectedSeatingType]="selectedSeatingType"
+                [isSmokingArea]="isSmokingArea"
+                (showSeatingInfoChange)="showSeatingInfo = $event"
+                (selectSeating)="selectSeating($event)">
+            </reservation-seating-type>
+        </ng-container>
+        <!-- Customer Details -->
+        <ng-container *ngIf="activeTab === reservationTabs.Details">
+            <reservation-details
+                [firstName]="firstName"
+                [lastName]="lastName"
+                [phoneNumber]="phoneNumber"
+                [email]="email"
+                [selectedDate]="selectedDate"
+                [selectedTime]="selectedTime"
+                [partySize]="partySize"
+                [childrenCount]="childrenCount"
+                [selectedSeatingType]="selectedSeatingType"
+                (checkout)="onCheckout($event)">
+            </reservation-details>
+        </ng-container>
+    </div>
+</div>
